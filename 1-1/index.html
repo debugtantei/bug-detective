@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>歪んだ数字の部屋</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f0f0; }
+        .register-container { background-color: #fff; padding: 40px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; }
+        h1 { color: #333; }
+        .item { margin-bottom: 20px; }
+        .total { font-size: 2em; font-weight: bold; color: #d9534f; margin-top: 30px; }
+        .bug-hint { color: #555; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <h1>簡易オンラインレジ</h1>
+        <div class="item">
+            <p>商品A: <span id="price-a">100</span>円</p>
+        </div>
+        <div class="item">
+            <p>商品B: <span id="price-b">200</span>円</p>
+        </div>
+        <div class="item">
+            <p>商品C: <span id="price-c">300</span>円</p>
+        </div>
+        <p>消費税: <span id="tax-rate">10</span>%</p>
+        <hr>
+        <p class="total">合計金額 (税込): <span id="total-price">???</span>円</p>
+        <div class="bug-hint">
+            <p><strong>謎のヒント:</strong> 合計金額が、なぜか「60000」と表示されてしまう。どう見てもおかしい。</p>
+        </div>
+    </div>
+
+    <script>
+        // --- 容疑者コード ---
+        const priceA = document.getElementById('price-a').textContent;
+        const priceB = document.getElementById('price-b').textContent;
+        const priceC = document.getElementById('price-c').textContent;
+        const taxRate = document.getElementById('tax-rate').textContent;
+        const totalPriceElement = document.getElementById('total-price');
+
+        // この計算ロジックに潜む罠を見破れ！
+        const subtotal = priceA + priceB + priceC;
+        const total = subtotal * (1 + taxRate / 100);
+
+        totalPriceElement.textContent = total;
+
+        console.log(`[デバッグ情報] 各変数の値と型を確認せよ`);
+        console.log(`priceA: ${priceA} (型: ${typeof priceA})`);
+        console.log(`priceB: ${priceB} (型: ${typeof priceB})`);
+        console.log(`priceC: ${priceC} (型: ${typeof priceC})`);
+        console.log(`taxRate: ${taxRate} (型: ${typeof taxRate})`);
+        console.log('--- 中間計算 ---');
+        console.log(`subtotal: ${subtotal} (型: ${typeof subtotal})`);
+        console.log(`total: ${total} (型: ${typeof total})`);
+    </script>
+</body>
+</html>
